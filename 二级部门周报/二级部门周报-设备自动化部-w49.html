@@ -49,7 +49,7 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 .top{padding-top:26px;padding-bottom:22px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .meta b{color:var(--ink)}
-.hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;margin-top:18px;align-items:start}
+.hd{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;margin-top:18px;align-items:start}
 .hd h1{font-size:clamp(23px,2.8vw,31px);line-height:1.22}
 .hd h1 .rag{font-size:inherit;gap:10px}.hd h1 .rag::before{width:.42em;height:.42em}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
@@ -71,16 +71,75 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
   <div class="meta"><span><b>二级部门周报 · 设备自动化部</b></span><span>2026 第49周 · 11/30 – 12/06</span><span>对比基准：W47</span><span>上报：CIM 部（一级部门周报）</span><span>部门负责人：示例</span></div>
   <div class="hd">
     <div>
-      <h1>本周 <span class="rag Y">黄灯</span>：D厂 EAP Pilot 按计划；G厂 EAP 联机 41/85 台，落后计划 19 台</h1>
+      <h1>部门全年 15 项指标 <span class="G">7 绿</span> · <span class="Y">5 黄</span> · <span class="R">3 红</span>；本周 <span class="rag Y">黄灯</span>：G厂 EAP 联机 41/85 台，落后计划 19 台</h1>
       <p class="sample">本版所有数字与状态为示例数据。标有“→ 一级周报”的部分按相同字段汇总进 CIM 部周报。</p>
     </div>
-    <div class="kpis">
+  </div>
+</header>
+<style>
+.h1{font-size:clamp(23px,2.7vw,31px);line-height:1.25;margin-top:16px;max-width:30em}
+.h1 .rag{font-size:inherit;gap:9px}.h1 .rag::before{width:.4em;height:.4em}
+.goals{padding-top:8px;padding-bottom:30px}
+.gh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.gh2 h2{font-size:19px}
+.tp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.tp .b{width:140px;height:6px;background:var(--rule);border-radius:3px;position:relative}
+.tp .b i{position:absolute;left:0;top:0;bottom:0;background:var(--mut);border-radius:3px}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
+.dom{margin-top:16px}
+.dom .dh{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut);padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.dom .dh b{color:var(--ink);font-size:14px}
+.dom .dh a{color:var(--blue);text-decoration:none;font-weight:600}
+.gr2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 64px;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.gr2 .n{font-size:14px;font-weight:600}
+.gr2 .n small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.gr2 .v{font-size:13px;font-variant-numeric:tabular-nums}
+.gr2 .v b{font-size:17px;font-weight:700;margin-right:4px}
+.gb{height:7px;background:var(--rule);border-radius:3px;position:relative;margin-top:5px}
+.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:currentColor;opacity:.85}
+.gb em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
+.gr2 .s{justify-self:end}
+.glg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut);margin-top:12px}
+@media(max-width:900px){.gcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="goals wrap" id="goals">
+  <div class="gh2"><h2>本部门全年目标达成 · 2026 年初至今</h2><div class="tp">时间进度 <div class="b"><i style="width:92.9%"></i></div><b class="num" style="color:var(--ink)">93%</b>（339 / 365 天）</div></div>
+  <div class="gcols" id="gcols"></div>
+  <div class="glg"><span>数量类：条形 = 年初至今 / 全年目标，虚线 = 时间进度</span><span>比率类：条形 = 当前值，虚线 = 目标</span><span>周期类：显示与目标的差</span><span>状态点：浅色 = W47</span><span>部门目标由一级全年目标分解，部门实际汇总进一级</span></div>
+</section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const TP=0.929;
+/* [编号, 指标, 年初至今, 全年目标, 单位, 方向 up/down, 类型 flow/rate/level/track, 状态, W47 状态] */
+const D=[
+ ['需求交付','#demand','1 需求',[['K01','交付需求数',262,280,'条','up','flow','G','G'],['K02','平均交付周期 · 紧急',3.1,3,'天','down','level','Y','Y'],['K03','平均交付周期 · 高优先级',9.8,10,'天','down','level','G','G'],['K04','平均交付周期 · 总体',15.6,18,'天','down','level','G','G']]],
+ ['版本质量','#demand','1 需求',[['K05','发布版本数',118,130,'个','up','flow','Y','G'],['K06','异常版本占比',5.1,3,'%','down','level','R','Y']]],
+ ['AI coding','','',[['K15','AI coding 使用率',79,80,'%','up','rate','Y','Y'],['K16','AI coding 提效',18,20,'%','up','rate','Y','Y']]],
+ ['稳定运营','','',[['K07','L4 及以上事件',2,1,'起','down','flow','R','R'],['K08','L5 事件',6,5,'起','down','flow','R','Y'],['K09','L6 事件',9,10,'起','down','flow','G','G'],['K10','WGR 影响',260,500,'片','down','flow','G','G'],['K11','报废',35,80,'片','down','flow','G','G']]],
+ ['项目交付','#projects','2 项目',[['K13','关键里程碑按期达成率',89,90,'%','up','rate','Y','Y'],['K14','红灯项目数（期末）',0,0,'个','down','level','G','G'],['K12','在途项目数（期末）',2,null,'个','','track','','']]]];
+const fmt=v=>v>=1000?v.toLocaleString('en-US'):String(v);
+const row=([k,n,a,t,u,dir,ty,s,w])=>{
+ let v,bar='';
+ if(ty==='flow'){v=`<b>${fmt(a)}</b>/ ${dir==='down'?'≤ ':''}${fmt(t)} ${u}`;bar=`<div class="gb ${s}"><i style="width:${Math.min(100,a/t*100)}%"></i><em style="left:${TP*100}%"></em></div>`;}
+ else if(ty==='rate'){v=`<b>${a}%</b>目标 ${dir==='up'?'≥':'≤'} ${t}%`;bar=`<div class="gb ${s}"><i style="width:${a}%"></i><em style="left:${t}%"></em></div>`;}
+ else if(ty==='level'){const d=Math.round((a-t)*10)/10;v=`<b>${a}${u==='%'?'%':''}</b>${u==='%'?'':u+' · '}目标 ${dir==='down'?'≤':'≥'} ${t}${u==='%'?'%':' '+u}${d>0&&dir==='down'?` <span class="${s}" style="font-weight:600">超 ${d}${u==='%'?'pt':''}</span>`:''}`;}
+ else {v=`<b>${a}</b>${u} · 跟踪，不设目标`;}
+ const st=s?`<span class="mv"><span class="dot o ${w}"></span><span class="arr">→</span><span class="dot ${s}"></span></span>`:'<span class="mut sm">—</span>';
+ return `<div class="gr2"><div class="n">${esc(n)}<small>${k}</small></div><div class="v">${v}${bar}</div><div class="s">${st}</div></div>`;};
+const dom=([d,href,sec,list])=>{const c={G:0,Y:0,R:0};list.forEach(r=>{if(r[7])c[r[7]]++});
+ return `<div class="dom"><div class="dh"><span><b>${esc(d)}</b>　<span class="G">${c.G} 绿</span> · <span class="Y">${c.Y} 黄</span> · <span class="R">${c.R} 红</span></span>${href?`<a href="${href}">本周进展见 ${esc(sec)} →</a>`:'<span>由运维值班 / 研发效能统计</span>'}</div>${list.map(row).join('')}</div>`;};
+document.getElementById('gcols').innerHTML=`<div>${D.slice(0,3).map(dom).join('')}</div><div>${D.slice(3).map(dom).join('')}</div>`;
+}
+</script>
+<section class="sec wrap" id="week">
+  <div class="sh"><h2>本周进展概览</h2></div>
+    <div class="kpis kp4">
       <div class="kpi"><div class="l">P0 / P1 关键需求 · 黄灯</div><div class="v num">4 <small>条 · 1 黄</small></div><div class="d mut num">积压 12 → 10</div></div>
       <div class="kpi"><div class="l">负责项目 · 红 / 黄 / 绿</div><div class="v num">0 / 1 / 1</div><div class="d mut num">W47 0 / 1 / 1</div></div>
       <div class="kpi"><div class="l">G厂 EAP 联机（台）实际 / 计划</div><div class="v num">41 <small>/ 60</small></div><div class="d R num">W47 29 / 45</div></div>
       <div class="kpi"><div class="l">到岗 / HC</div><div class="v num">5 <small>/ 9</small></div><div class="d G num">W47 4 · +1</div></div>
     </div>
-  </div>
   <div class="three">
     <div><h3>本周完成</h3><ol>
       <li>D厂 EAP Pilot 30 台中 22 台通过 GEM 联机验证</li>
@@ -97,7 +156,10 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
       <li>批准 RTD 架构师、AMHS 资深岗薪资带宽上调（对应一级决策 2）</li>
     </ol></div>
   </div>
-</header>
+</section>
+<style>.kp4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}.kp4 .kpi{border-right:1px solid var(--rule);padding-left:14px}.kp4 .kpi:first-child{padding-left:0}.kp4 .kpi:last-child{border-right:0}@media(max-width:760px){.kp4{grid-template-columns:repeat(2,minmax(0,1fr))}.kp4 .kpi:nth-child(3){padding-left:0}.kp4 .kpi:nth-child(2){border-right:0}}</style>
+
+
 
 <section class="sec wrap" id="demand">
   <div class="sh"><h2>1. 需求：交付 11 条多于流入 9 条，E厂驱动回滚需求转黄</h2><span class="to">→ 一级周报 · 2 需求</span></div>
@@ -205,68 +267,210 @@ document.getElementById('mc').innerHTML=`<div class="mh"><span>项目</span><spa
 .bar .b{flex:1;height:7px;background:var(--rule);border-radius:3px;position:relative}
 .bar .b i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:3px}
 .bar .b em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--ink)}
+.sg td,.sg th{text-align:center;padding:8px 5px;vertical-align:middle}
+.sg td:first-child,.sg th:first-child{text-align:left;padding-left:0}
+.sg th small{display:block;font-weight:500;font-size:11.5px}
+.cell{display:block;border-radius:4px;padding:5px 4px;font-size:12px;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cell.d{background:var(--blue);color:var(--bg)}
+.cell.a{border:1.5px solid var(--blue);color:var(--blue);font-weight:700}
+.cell.x{border:1.5px solid var(--r);color:var(--r);font-weight:700;background:color-mix(in srgb,var(--r) 10%,transparent)}
+.cell.w{border:1.5px solid var(--y);color:var(--y);font-weight:700}
+.cell.p{color:var(--mut);border:1px dashed var(--rule)}
+.gt{min-width:800px;margin-top:6px}
+.gh,.gr{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center}
+.gh{font-size:12px;color:var(--mut);border-bottom:1.5px solid var(--ink)}
+.gh .tk{position:relative;height:24px}
+.gh .tk span{position:absolute;bottom:4px;transform:translateX(-50%);white-space:nowrap}
+.gr{border-bottom:1px solid var(--rule)}
+.gr .nm{font-weight:700;font-size:14.5px;display:flex;flex-direction:column;gap:1px}
+.tr{position:relative;height:74px}
+.vl{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--rule)}
+.ph{position:absolute;top:14px;height:20px;font-size:11px;line-height:19px;text-align:center;overflow:hidden;white-space:nowrap;border-right:1.5px solid var(--bg)}
+.ph.d{background:var(--blue);color:var(--bg)}
+.ph.a{background:color-mix(in srgb,var(--blue) 40%,transparent);color:var(--ink);font-weight:700}
+.ph.p{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--mut)}
+.ph.x{background:color-mix(in srgb,var(--r) 22%,transparent);color:var(--r);font-weight:700}
+.ms{position:absolute;top:41px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:var(--ink)}
+.ms.b{background:var(--bg);border:1.5px solid var(--mut)}
+.ms.x{background:var(--r)}
+.ml{position:absolute;top:54px;font-size:11px;white-space:nowrap;transform:translateX(-50%);color:var(--mut)}
+.ml.x{color:var(--r);font-weight:700}
+.today{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--ink);z-index:2}
+.today span{position:absolute;top:-2px;left:4px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--bg);padding:0 3px}
+.gl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.gl i{display:inline-block;width:16px;height:10px;margin-right:5px;vertical-align:-1px}
 </style>
 <section class="sec wrap" id="newfab">
-  <div class="sh"><h2>3. 建厂：G厂 EAP 联机落后计划 19 台，F厂联机 95%</h2><span class="to">→ 一级周报 · 4 建厂</span></div>
-  <p class="lead">本部门负责各新厂的设备联机（EAP）与自动搬送（AMHS / RTD）。G厂受数据中心延期影响，设备联机晚开始 2 周；若一级批准并行方案，预计 12/21 TMI 前追至 60 台。</p>
-  <div class="scroll"><table class="fab stack">
-    <thead><tr><th>工厂 · 阶段</th><th>EAP 联机（台）实际 / 计划 · 竖线 = 计划</th><th class="n">AMHS 自动搬送</th><th>本周进展</th><th>下周计划</th><th>W47 → W49</th></tr></thead>
+  <div class="sh"><h2>3. 建厂：G厂系统建置滞后 2 周，本部门 EAP 联机落后计划 19 台；F厂进入整合测试，H/J 按计划</h2><span class="to">→ 一级周报 · 4 建厂</span></div>
+  <p class="lead">本部门在各新厂负责设备联机（EAP）、自动派工（RTD）与自动搬送（AMHS / MCS）。G厂数据中心延期 2 周，系统建置与设备联机改为并行推进；若一级 12/12 批准并行方案，预计 12/21 TMI 前联机追至 60 台。F厂设备类 SIT 用例通过 81%，FOI 2/15 维持。</p>
+
+  <div class="sub"><h3>阶段门状态 · 本部门交付物</h3><span class="mut sm">日期为实际完成或当前预测；阶段名下为本部门在该阶段负责的交付物</span></div>
+  <div class="scroll"><table class="sg" style="min-width:900px">
+    <thead><tr><th>工厂</th><th>P0 规划与蓝图<small>EAP / AMHS 蓝图章节</small></th><th>P1 基础设施<small>设备网络、EAP 服务器</small></th><th>P2 系统建置<small>EAP / RTD / MCS 部署</small></th><th>P3 设备导入与联机<small>EAP 联机 · AMHS 联调</small></th><th>P4 整合测试<small>设备类 SIT 用例</small></th><th>P5 首片投产<small>FOI 自动化保障</small></th><th>P6 爬坡与移交<small>自动化率达标</small></th><th>W47 → W49</th></tr></thead>
     <tbody>
-      <tr><td><b>F厂</b><div class="sm mut">P4 整合测试</div></td><td><div class="bar"><div class="b"><i style="width:95.3%"></i><em style="left:94.1%"></em></div><span class="num sm">162 / 160 · 共 170</span></div></td><td class="n num">88%</td><td>新增联机 6 台；SIT 设备类用例通过 81%</td><td>剩余 8 台联机；AMHS 压力测试</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
-      <tr><td><b>G厂</b><div class="sm mut">P2 系统建置</div></td><td><div class="bar"><div class="b"><i style="width:48.2%;background:var(--r)"></i><em style="left:70.6%"></em></div><span class="num sm R">41 / 60 · 共 85</span></div></td><td class="n num R">20%</td><td>新增联机 12 台；AMHS 联调启动</td><td>联机至 55 台；厂商 GEM 验证提前</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot R"></span></span></td></tr>
-      <tr><td><b>H厂</b><div class="sm mut">P1 基础设施</div></td><td><span class="mut sm">未开始 · TMI 2027/02/15</span></td><td class="n num mut">—</td><td>设备清单与通讯协议调研完成 80%</td><td>完成调研，输出联机计划</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
-      <tr><td><b>J厂</b><div class="sm mut">P0 规划与蓝图</div></td><td><span class="mut sm">未开始 · TMI 2027/04/15</span></td><td class="n num mut">—</td><td>EAP / AMHS 蓝图章节初稿提交</td><td>蓝图评审意见关闭</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>F厂</b></td><td><span class="cell d">✓ 05/31</span></td><td><span class="cell d">✓ 07/31</span></td><td><span class="cell d">✓ 09/14</span></td><td><span class="cell d">✓ 11/20</span></td><td><span class="cell a">进行中 · 用例 81%</span></td><td><span class="cell p">2027/02/15</span></td><td><span class="cell p">2027/07/31</span></td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>G厂</b></td><td><span class="cell d">✓ 06/30</span></td><td><span class="cell d">✓ 10/31 延2周</span></td><td><span class="cell x">部署 80% · 延2周</span></td><td><span class="cell x">联机 41/85 · 并行</span></td><td><span class="cell p">2027/02/21</span></td><td><span class="cell x">2027/03/31</span></td><td><span class="cell p">2027/09/30</span></td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot R"></span></span></td></tr>
+      <tr><td><b>H厂</b></td><td><span class="cell d">✓ 09/30</span></td><td><span class="cell w">调研 80% · 12/15</span></td><td><span class="cell p">2027/02/14</span></td><td><span class="cell p">TMI 02/15</span></td><td><span class="cell p">2027/04/15</span></td><td><span class="cell p">2027/05/15</span></td><td><span class="cell p">2027/10/31</span></td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>J厂</b></td><td><span class="cell a">蓝图初稿 · 80%</span></td><td><span class="cell p">2027/03/10</span></td><td><span class="cell p">2027/04/14</span></td><td><span class="cell p">TMI 04/15</span></td><td><span class="cell p">2027/07/01</span></td><td><span class="cell p">2027/07/31</span></td><td><span class="cell p">2027/12/15</span></td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sub"><h3>主进度与关键里程碑（按真实时间比例）</h3><span class="mut sm">◆ 预测　◇ 基线</span></div>
+  <div class="scroll"><div class="gt" id="gantt"></div></div>
+  <div class="gl"><span><i style="background:var(--blue)"></i>已完成</span><span><i style="background:color-mix(in srgb,var(--blue) 40%,transparent)"></i>进行中</span><span><i style="background:color-mix(in srgb,var(--blue) 12%,transparent)"></i>计划</span><span><i style="background:color-mix(in srgb,var(--r) 22%,transparent)"></i>延期或受影响</span><span>TMI 设备进厂 · FOI 首片投入 · FWO 首片产出 · HVM 量产</span></div>
+
+  <div class="sub"><h3>本部门就绪度明细</h3><span class="mut sm">竖线 = 计划联机台数；数字填入一级“CIM 就绪度”对应列</span></div>
+  <div class="scroll"><table class="fab stack">
+    <thead><tr><th>工厂 · 阶段</th><th>EAP 联机（台）实际 / 计划 · 竖线 = 计划</th><th class="n">AMHS 自动搬送</th><th class="n">RTD 派工规则</th><th class="n">设备类 SIT 用例</th><th>本周进展</th><th>下周计划</th><th>W47 → W49</th></tr></thead>
+    <tbody>
+      <tr><td><b>F厂</b><div class="sm mut">P4 整合测试</div></td><td><div class="bar"><div class="b"><i style="width:95.3%"></i><em style="left:94.1%"></em></div><span class="num sm">162 / 160 · 共 170</span></div></td><td class="n num">88%</td><td class="n num">90%</td><td class="n num">81%</td><td>新增联机 6 台；SIT 设备类用例通过 81%</td><td>剩余 8 台联机；AMHS 压力测试</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>G厂</b><div class="sm mut">P2 系统建置</div></td><td><div class="bar"><div class="b"><i style="width:48.2%;background:var(--r)"></i><em style="left:70.6%"></em></div><span class="num sm R">41 / 60 · 共 85</span></div></td><td class="n num R">20%</td><td class="n num"><span class="R">30%</span></td><td class="n num">—</td><td>新增联机 12 台；AMHS 联调启动</td><td>联机至 55 台；厂商 GEM 验证提前</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot R"></span></span></td></tr>
+      <tr><td><b>H厂</b><div class="sm mut">P1 基础设施</div></td><td><span class="mut sm">未开始 · TMI 2027/02/15</span></td><td class="n num mut">—</td><td class="n num">—</td><td class="n num">—</td><td>设备清单与通讯协议调研完成 80%</td><td>完成调研，输出联机计划</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>J厂</b><div class="sm mut">P0 规划与蓝图</div></td><td><span class="mut sm">未开始 · TMI 2027/04/15</span></td><td class="n num mut">—</td><td class="n num">—</td><td class="n num">—</td><td>EAP / AMHS 蓝图章节初稿提交</td><td>蓝图评审意见关闭</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
     </tbody>
   </table></div>
 </section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+/* 4. new-fab master schedule. phase state d done, a active, p planned, x delayed. milestones [label, forecast, baseline|null] */
+const S0=Date.parse('2026-04-01'),E0=Date.parse('2028-01-01'),P=s=>(Date.parse(s)-S0)/(E0-S0)*100;
+const ph=(a,b,c,d,e,f,g)=>[['P0',...a],['P1',...b],['P2',...c],['P3',...d],['P4',...e],['P5',...f],['P6',...g]];
+const fabs=[
+ ['F厂','G',ph(['2026-04-01','2026-05-31','d'],['2026-06-01','2026-07-31','d'],['2026-08-01','2026-09-14','d'],['2026-09-15','2026-11-20','d'],['2026-11-21','2027-02-14','a'],['2027-02-15','2027-04-10','p'],['2027-04-11','2027-07-31','p']),[['TMI','2026-09-15'],['FOI','2027-02-15'],['HVM','2027-07-31']]],
+ ['G厂','R',ph(['2026-05-01','2026-06-30','d'],['2026-07-01','2026-10-31','d'],['2026-11-01','2026-12-20','x'],['2026-12-21','2027-02-20','x'],['2027-02-21','2027-03-30','x'],['2027-03-31','2027-05-25','x'],['2027-05-26','2027-09-30','p']),[['TMI','2026-12-21','2026-12-07'],['FOI','2027-03-31','2027-03-15'],['HVM','2027-09-30','2027-09-15']]],
+ ['H厂','Y',ph(['2026-07-01','2026-09-30','d'],['2026-10-01','2026-12-15','a'],['2026-12-16','2027-02-14','p'],['2027-02-15','2027-04-14','p'],['2027-04-15','2027-05-14','p'],['2027-05-15','2027-07-10','p'],['2027-07-11','2027-10-31','p']),[['TMI','2027-02-15'],['FOI','2027-05-15'],['HVM','2027-10-31']]],
+ ['J厂','G',ph(['2026-10-15','2026-12-20','a'],['2026-12-21','2027-03-10','p'],['2027-03-11','2027-04-14','p'],['2027-04-15','2027-06-30','p'],['2027-07-01','2027-07-30','p'],['2027-07-31','2027-09-25','p'],['2027-09-26','2027-12-15','p']),[['TMI','2027-04-15'],['FOI','2027-07-31'],['HVM','2027-12-15']]]];
+const rl={G:'绿',Y:'黄',R:'红'};
+const qs=[];for(let y=2026,m=4;y<2028;m+=3){if(m>12){m-=12;y++;if(y>=2028)break}qs.push([y,m]);}
+const md=([y,m])=>`${y}-${String(m).padStart(2,'0')}-01`;
+const ticks=qs.map(([y,m])=>`<span style="left:${P(md([y,m]))+7.1}%">${y} Q${(m+2)/3}</span>`).join('');
+const grid=qs.map(q=>`<div class="vl" style="left:${P(md(q))}%"></div>`).join('');
+const now=new Date(),td=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const T=(td>'2026-04-01'&&td<'2028-01-01')?td:'2026-12-05';
+const fd=s=>`${Number(s.slice(5,7))}/${Number(s.slice(8))}`;
+document.getElementById('gantt').innerHTML=`<div class="gh"><span>工厂</span><div class="tk">${ticks}</div></div>`+
+ fabs.map(([n,st,phs,ms],i)=>`<div class="gr"><div class="nm">${esc(n)}<span class="rag ${st}">${rl[st]}</span></div><div class="tr">${grid}<div class="today" style="left:${P(T)}%">${i===0?'<span>本周</span>':''}</div>`+
+  phs.map(([l,a,b,s])=>`<div class="ph ${s}" style="left:${P(a)}%;width:${P(b)-P(a)}%" title="${l} ${a} – ${b}">${l}</div>`).join('')+
+  ms.map(([l,f,b])=>{const late=b&&f>b;return (b?`<div class="ms b" style="left:${P(b)}%" title="${l} 基线 ${b}"></div>`:'')+`<div class="ms ${late?'x':''}" style="left:${P(f)}%" title="${l} ${f}"></div><div class="ml ${late?'x':''}" style="left:${P(f)}%">${l} ${fd(f)}</div>`}).join('')+`</div></div>`).join('');
+
+}
+</script>
 
 <style>
 .o2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px}
-@media(max-width:860px){.o2{grid-template-columns:minmax(0,1fr)}}
+.hs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1.5px solid var(--ink);margin:4px 0 6px}
+.hs>div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.hs>div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.hs .v{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.hs .v small{font-size:13px;font-weight:500;color:var(--mut)}
+.hs .l{font-size:12.5px;color:var(--mut)}.hs .d{font-size:12.5px;font-weight:600}
+.lvh{font-size:12px;color:var(--mut);margin:16px 0 0;padding:4px 0;border-bottom:1.5px solid var(--ink);font-weight:600}
+.dt td{vertical-align:middle}
+.dt td.nm{font-weight:700;white-space:nowrap}
+.hb2{display:flex;height:12px;min-width:90px;border-radius:2px;overflow:hidden;background:var(--rule)}
+.hb2 i{display:block;height:100%}
+.hb2 .a{background:var(--blue)}.hb2 .o{background:color-mix(in srgb,var(--blue) 35%,transparent)}
+.hb2 .v{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--r) 35%,transparent) 0 3px,transparent 3px 7px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:8px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.card .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .ch b{font-size:15px}
+.card .cm{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12.5px;color:var(--mut);margin:4px 0 8px}
+.card .cm b{color:var(--ink);font-variant-numeric:tabular-nums}
+.card h4{margin:8px 0 2px;font-size:12.5px;color:var(--mut);font-weight:600}
+.card ul{margin:0;padding-left:16px;font-size:13.5px}
+.card .pos{font-size:13.5px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:3px 0}
+.hl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut);margin-top:8px}
+.hl i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px}
+@media(max-width:860px){.o2{grid-template-columns:minmax(0,1fr)}.hs{grid-template-columns:repeat(2,minmax(0,1fr))}.hs>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <section class="sec wrap" id="hiring">
-  <div class="sh"><h2>4. 招聘：到岗 5/9，2 个 L9 及以上岗位空缺超 60 天</h2><span class="to">→ 一级周报 · 5 组织与招聘</span></div>
+  <div class="sh"><h2>4. 招聘：到岗 5/9，2 个 L9 及以上岗位空缺均超 60 天；RTD 派工组本周到岗 1 人</h2><span class="to">→ 一级周报 · 6 组织与招聘</span></div>
+  <p class="lead">缺口集中在 RTD 派工组和 AMHS/MCS 组的 L9 及以上岗位，直接影响 G/H 厂自动搬送联调；新厂联机组 1 个 L9 以下岗位面试中。三级部门名称与数据为示例。</p>
+
+  <div class="sub" style="margin-top:6px"><h3>二级部门总体进展 · 设备自动化部</h3><span class="mut sm">括号内为 W47</span></div>
+  <div class="hs" id="hs"></div>
   <div class="o2">
     <div>
-      <div class="sub" style="margin-top:6px"><h3>招聘 KPI · 按职级</h3><span class="mut sm">括号内为 W47</span></div>
-      <table>
-        <thead><tr><th>指标</th><th class="n">L9 及以上</th><th class="n">L9 以下</th><th class="n">合计</th></tr></thead>
-        <tbody>
-          <tr><td>HC</td><td class="n num">3</td><td class="n num">6</td><td class="n num"><b>9</b></td></tr>
-          <tr><td>已到岗</td><td class="n num">1 <span class="mut">(1)</span></td><td class="n num">4 <span class="mut">(3)</span></td><td class="n num"><b>5</b> <span class="mut">(4)</span></td></tr>
-          <tr><td>Offer 待入职 / 面试中</td><td class="n num">0 / 2</td><td class="n num">1 / 2</td><td class="n num"><b>1 / 4</b></td></tr>
-          <tr><td>空缺</td><td class="n num R">2</td><td class="n num">1</td><td class="n num"><b>3</b></td></tr>
-          <tr><td>平均招聘周期</td><td class="n num R">92 天</td><td class="n num">41 天</td><td class="n num"><b>63 天</b></td></tr>
-        </tbody>
-      </table>
-      <div class="sub"><h3>已到岗人员背景</h3><span class="mut sm">5 人 · 可重叠</span></div>
-      <table>
-        <thead><tr><th>背景</th><th class="n">L9 及以上（1人）</th><th class="n">L9 以下（4人）</th><th class="n">合计</th></tr></thead>
-        <tbody>
-          <tr><td>半导体经验</td><td class="n num">1</td><td class="n num">2</td><td class="n num"><b>3 · 60%</b></td></tr>
-          <tr><td>互联网经验</td><td class="n num">0</td><td class="n num">1</td><td class="n num"><b>1 · 20%</b></td></tr>
-          <tr><td>985 高校</td><td class="n num">0</td><td class="n num">3</td><td class="n num"><b>3 · 60%</b></td></tr>
-        </tbody>
-      </table>
+      <div class="lvh">招聘 KPI · 按职级</div>
+      <table id="lvl"></table>
     </div>
     <div>
-      <div class="sub" style="margin-top:6px"><h3>关键岗位进展</h3></div>
-      <table class="stack">
-        <thead><tr><th>岗位</th><th>职级</th><th class="n">空缺天数</th><th>进展</th></tr></thead>
-        <tbody>
-          <tr><td><b>RTD 架构师</b></td><td>L10</td><td class="n num R">76</td><td>终面 2 人，12/10 前定人</td></tr>
-          <tr><td><b>AMHS 资深工程师</b></td><td>L9</td><td class="n num R">68</td><td>猎头推荐 3 人，待初面</td></tr>
-          <tr><td><b>EAP 工程师</b></td><td>L8</td><td class="n num">41</td><td>Offer 已接受，12/14 入职</td></tr>
-        </tbody>
-      </table>
-      <div class="sub"><h3>2027届校招（本部门名额）</h3></div>
-      <table>
-        <thead><tr><th>分配名额</th><th class="n">Offer 发放</th><th class="n">已签约</th><th class="n">签约完成率</th></tr></thead>
-        <tbody><tr><td class="num">4</td><td class="n num">6</td><td class="n num">3</td><td class="n num">75%</td></tr></tbody>
-      </table>
+      <div class="lvh">已到岗人员背景（可重叠）</div>
+      <table id="bg"></table>
+      <div class="lvh" style="margin-top:22px">2027 届校园招聘</div>
+      <table id="cp"></table>
     </div>
   </div>
+
+  <div class="sub" style="margin-top:28px"><h3>三级部门明细</h3><span class="mut sm">5 个三级部门 · 指标同二级填报模板</span></div>
+  <div class="scroll"><table class="dt stack" id="dt" style="min-width:880px"></table></div>
+  <div class="hl"><span><i style="background:var(--blue)"></i>已到岗</span><span><i style="background:color-mix(in srgb,var(--blue) 35%,transparent)"></i>Offer 待入职</span><span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--r) 35%,transparent) 0 3px,transparent 3px 7px)"></i>空缺</span><span>背景 = 半导体 / 互联网 / 985 人数</span></div>
+  <div class="cards" id="cards"></div>
 </section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+/* 三级部门：HC [L9+, L9-]，W47 到岗 [L9+, L9-]，本周到岗 [L9+, L9-]，Offer [L9+, L9-]，面试中 [L9+, L9-]，
+   已到岗人员招聘周期（天）[L9+ 列表, L9- 列表]，背景 [半导体, 互联网, 985]（按 L9+ / L9- 分），校招 [名额, Offer, 签约]，Offer 发出 / 接受，离职，状态，W47 状态，本周进展，下周计划，在招岗位 */
+const T=[
+ {n:'EAP 开发组',hc:[1,2],w47:[1,1],now:[1,1],of:[0,1],iv:[0,0],tf:[[92],[75]],bg:{s:[1,0],i:[0,0],u:[0,1]},cp:[1,2,1],off:[1,1],q:0,st:'G',ws:'G',
+  wk:['L8 EAP 工程师接受 Offer，12/14 入职'],nx:['校招签约 1 人办理三方'],pos:[['EAP 工程师','L8','已接受 Offer · 12/14 入职','']]},
+ {n:'RTD 派工组',hc:[1,1],w47:[0,0],now:[0,1],of:[0,0],iv:[2,0],tf:[[],[52]],bg:{s:[0,0],i:[0,1],u:[0,1]},cp:[1,1,1],off:[0,0],q:0,st:'R',ws:'R',
+  wk:['L7 RTD 工程师本周到岗','RTD 架构师终面 2 人'],nx:['12/10 前确定架构师人选','申请薪资带宽上调'],pos:[['RTD 架构师','L10','空缺 76 天 · 终面 2 人','R']]},
+ {n:'AMHS/MCS 组',hc:[1,1],w47:[0,1],now:[0,1],of:[0,0],iv:[0,0],tf:[[],[50]],bg:{s:[0,1],i:[0,0],u:[0,0]},cp:[0,0,0],off:[0,0],q:0,st:'R',ws:'Y',
+  wk:['资深岗猎头推荐 3 人'],nx:['完成 3 人初面','外部顾问 12/16 到位过渡'],pos:[['AMHS 资深工程师','L9','空缺 68 天 · 猎头推荐 3 人','R']]},
+ {n:'设备数据与 FDC 组',hc:[0,1],w47:[0,1],now:[0,1],of:[0,0],iv:[0,0],tf:[[],[46]],bg:{s:[0,1],i:[0,0],u:[0,1]},cp:[1,1,0],off:[0,0],q:0,st:'G',ws:'G',
+  wk:['编制已满，无在招岗位'],nx:['校招 Offer 跟进签约'],pos:[]},
+ {n:'新厂联机组',hc:[0,1],w47:[0,0],now:[0,0],of:[0,0],iv:[0,2],tf:[[],[]],bg:{s:[0,0],i:[0,0],u:[0,0]},cp:[1,2,1],off:[0,0],q:0,st:'Y',ws:'Y',
+  wk:['驻场工程师进入二面 2 人'],nx:['12/13 前发出 Offer'],pos:[['新厂驻场工程师','L7','空缺 34 天 · 二面 2 人','Y']]}];
+const s2=a=>a[0]+a[1], sum=(f)=>T.reduce((s,t)=>s+f(t),0);
+const avg=l=>l.length?Math.round(l.reduce((a,b)=>a+b,0)/l.length):null;
+const vac=t=>[t.hc[0]-t.now[0]-t.of[0],t.hc[1]-t.now[1]-t.of[1]];
+const rl={G:'绿',Y:'黄',R:'红'};
+/* 二级合计 */
+const HC=[sum(t=>t.hc[0]),sum(t=>t.hc[1])],N=[sum(t=>t.now[0]),sum(t=>t.now[1])],W=[sum(t=>t.w47[0]),sum(t=>t.w47[1])],OF=[sum(t=>t.of[0]),sum(t=>t.of[1])],IV=[sum(t=>t.iv[0]),sum(t=>t.iv[1])];
+const V=[HC[0]-N[0]-OF[0],HC[1]-N[1]-OF[1]];
+const TF=[T.flatMap(t=>t.tf[0]),T.flatMap(t=>t.tf[1])];
+const CP=[0,1,2].map(i=>sum(t=>t.cp[i]));
+const OFF=[sum(t=>t.off[0]),sum(t=>t.off[1])];
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+document.getElementById('hs').innerHTML=[
+ ['到岗 / HC',`${s2(N)} <small>/ ${s2(HC)}</small>`,`W47 ${s2(W)} · +${s2(N)-s2(W)}`,'G'],
+ ['到岗率',pct(s2(N),s2(HC)),`W47 ${pct(s2(W),s2(HC))}`,''],
+ ['空缺',`${s2(V)} <small>L9+ ${V[0]}</small>`,'关键岗 >60 天 2 个','R'],
+ ['平均招聘周期',`${avg(TF.flat())} <small>天</small>`,`L9+ ${avg(TF[0])} · L9 以下 ${avg(TF[1])}`,''],
+ ['校招签约 / 名额',`${CP[2]} <small>/ ${CP[0]}</small>`,`Offer ${CP[1]}`,'']].map(([l,v,d,c])=>`<div><div class="l">${l}</div><div class="v num">${v}</div><div class="d ${c||'mut'} num">${d}</div></div>`).join('');
+const L=(a,b,t)=>`<td class="n num">${a}</td><td class="n num">${b}</td><td class="n num"><b>${t}</b></td>`;
+document.getElementById('lvl').innerHTML=`<thead><tr><th>指标</th><th class="n">L9 及以上</th><th class="n">L9 以下</th><th class="n">合计</th></tr></thead><tbody>
+<tr><td>HC</td>${L(HC[0],HC[1],s2(HC))}</tr>
+<tr><td>已到岗（W47）</td>${L(`${N[0]} <span class="mut">(${W[0]})</span>`,`${N[1]} <span class="mut">(${W[1]})</span>`,`${s2(N)} <span class="mut">(${s2(W)})</span>`)}</tr>
+<tr><td>到岗率</td>${L(pct(N[0],HC[0]),pct(N[1],HC[1]),pct(s2(N),s2(HC)))}</tr>
+<tr><td>Offer 待入职 / 面试中</td>${L(OF[0]+' / '+IV[0],OF[1]+' / '+IV[1],s2(OF)+' / '+s2(IV))}</tr>
+<tr><td>空缺</td>${L(`<span class="R">${V[0]}</span>`,V[1],s2(V))}</tr>
+<tr><td>平均招聘周期（天）</td>${L(`<span class="R">${avg(TF[0])}</span>`,avg(TF[1]),avg(TF.flat()))}</tr>
+<tr><td>Offer 接受率</td>${L('—',pct(sum(t=>t.off[1]),sum(t=>t.off[0])),pct(sum(t=>t.off[1]),sum(t=>t.off[0])))}</tr>
+<tr><td>关键岗空缺 &gt; 60 天</td>${L('<span class="R">2</span>',0,2)}</tr>
+<tr><td>年化主动离职率</td>${L('0%','0%','0%')}</tr></tbody>`;
+const BG=k=>[sum(t=>t.bg[k][0]),sum(t=>t.bg[k][1])];
+const bgr=(n,k)=>{const b=BG(k);return `<tr><td>${n}</td>${L(b[0],b[1],`${s2(b)} · ${pct(s2(b),s2(N))}`)}</tr>`};
+document.getElementById('cp').innerHTML=`<thead><tr><th>分配名额</th><th class="n">Offer 发放</th><th class="n">已签约</th><th class="n">签约完成率</th></tr></thead><tbody><tr><td class="num">${CP[0]}</td><td class="n num">${CP[1]}</td><td class="n num">${CP[2]}</td><td class="n num"><b>${pct(CP[2],CP[0])}</b></td></tr></tbody>`;
+document.getElementById('bg').innerHTML=`<thead><tr><th>背景</th><th class="n">L9 及以上（${N[0]}人）</th><th class="n">L9 以下（${N[1]}人）</th><th class="n">合计</th></tr></thead><tbody>${bgr('半导体经验','s')}${bgr('互联网经验','i')}${bgr('985 高校','u')}</tbody>`;
+/* 三级部门明细表 */
+const mx=Math.max(...T.map(t=>s2(t.hc)));
+const bar=(hc,a,o,v)=>`<div style="width:${Math.min(1,hc/mx)*100}%"><div class="hb2"><i class="a" style="width:${a/hc*100}%"></i><i class="o" style="width:${o/hc*100}%"></i><i class="v" style="width:${v/hc*100}%"></i></div></div>`;
+const row=(n,hc,w,a,o,iv,v,tf,b,cp,st,ws,tot)=>`<tr class="${tot?'tot':''}"><td class="nm">${esc(n)}</td><td class="n num">${hc}</td><td>${tot?bar(mx,a*mx/hc,o*mx/hc,v*mx/hc):bar(hc,a,o,v)}</td><td class="n num">${a} <span class="mut">(${w})</span></td><td class="n num">${o}</td><td class="n num">${iv}</td><td class="n num ${v?'R':''}">${v}</td><td class="n num">${tf==null?'—':tf+' 天'}</td><td class="n num">${b}</td><td class="n num">${cp}</td><td>${st?`<span class="mv"><span class="dot o ${ws}"></span><span class="arr">→</span><span class="dot ${st}"></span></span>`:''}</td></tr>`;
+document.getElementById('dt').innerHTML=`<thead><tr><th>三级部门</th><th class="n">HC</th><th>进度</th><th class="n">已到岗（W47）</th><th class="n">Offer</th><th class="n">面试中</th><th class="n">空缺</th><th class="n">平均招聘周期</th><th class="n">背景 半 / 互 / 985</th><th class="n">校招 签约 / 名额</th><th>W47 → 本周</th></tr></thead><tbody>`+
+ T.map(t=>{const v=vac(t);return row(t.n,s2(t.hc),s2(t.w47),s2(t.now),s2(t.of),s2(t.iv),s2(v),avg(t.tf.flat()),`${s2(t.bg.s)} / ${s2(t.bg.i)} / ${s2(t.bg.u)}`,`${t.cp[2]} / ${t.cp[0]}`,t.st,t.ws)}).join('')+
+ row('合计',s2(HC),s2(W),s2(N),s2(OF),s2(IV),s2(V),avg(TF.flat()),`${s2(BG('s'))} / ${s2(BG('i'))} / ${s2(BG('u'))}`,`${CP[2]} / ${CP[0]}`,'','',1)+'</tbody>';
+/* 三级部门卡片 */
+document.getElementById('cards').innerHTML=T.map(t=>{const v=vac(t);return `<div class="card"><div class="ch"><b>${esc(t.n)}</b><span class="rag ${t.st}">${rl[t.st]}</span></div>
+<div class="cm"><span>到岗 <b>${s2(t.now)}/${s2(t.hc)}</b></span><span>L9+ 空缺 <b class="${v[0]?'R':''}">${v[0]}</b></span><span>L9 以下空缺 <b>${v[1]}</b></span><span>面试中 <b>${s2(t.iv)}</b></span></div>
+<h4>在招岗位</h4>${t.pos.length?t.pos.map(([p,l,d,c])=>`<div class="pos"><span><b>${esc(p)}</b> · ${l}</span><span class="${c} sm" style="font-weight:600">${esc(d)}</span></div>`).join(''):'<div class="sm mut">无</div>'}
+<h4>本周进展</h4><ul>${t.wk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>下周计划</h4><ul>${t.nx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}).join('');
+}
+</script>
 
 <section class="sec wrap" id="risks">
   <div class="sh"><h2>5. 风险与求助：2 项需一级部门协调</h2><span class="to">→ 一级周报 · 6 风险 / 提请决策</span></div>

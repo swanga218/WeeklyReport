@@ -41,6 +41,8 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 .sub{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:22px 0 6px}
 .sub h3{font-size:15px}
 .note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.sx{display:inline-flex;align-items:center;gap:12px}
+.kc{font-size:12px;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:1px 7px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none}}
 @media print{.nav{display:none}.sec{break-inside:avoid-page}body{font-size:12px}}
@@ -75,30 +77,69 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 @media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top wrap">
-  <div class="meta"><span><b>CIM 系统周报</b></span><span>2026 第49周 · 11/30 – 12/06</span><span>双周对比基准：W47（11/16 – 11/22）</span><span>编制：CIM 部</span><span>呈送：CEO / 运营管理委员会</span></div>
-  <div class="hd">
-    <div>
-      <h1>整体 <span class="rag Y">黄灯</span>：量产系统可控；G厂系统建置滞后2周，FOI 3/31 承压，需 12/12 前决策</h1>
-      <ul class="msg">
-        <li style="--c:var(--y)"><b>稳定性：</b>C厂 MES 12/02 发生1起 L4（DB 锁表，45分钟），安全生产天数清零；约120 lot 延迟、无晶圆报废，RCA 12/09 完成。</li>
-        <li style="--c:var(--g)"><b>交付：</b>需求按期率 92%，积压降至38条；6个在途项目无红灯，MES 4.0 完成A/B厂切换。</li>
-        <li style="--c:var(--r)"><b>建厂与组织：</b>G厂数据中心交付延期，CIM 就绪度 55% vs 计划 72%；自动化资深岗空缺超60天，影响G/H厂导入。</li>
-      </ul>
-    </div>
-    <div class="kpis">
-      <div class="kpi"><div class="l">MES 可用率（五厂，目标 ≥ 99.95%）</div><div class="v num">99.90%</div><div class="d R num">W47 99.98% · ↓0.08pt</div></div>
-      <div class="kpi"><div class="l">CIM 致晶圆报废 / 延迟 lot</div><div class="v num">0 <small>片</small> / 120 <small>lot</small></div><div class="d R num">W47 0 / 22</div></div>
-      <div class="kpi"><div class="l">EAP 设备联机率（目标 ≥ 98%）</div><div class="v num">98.1%</div><div class="d mut num">W47 98.7% · ↓0.6pt</div></div>
-      <div class="kpi"><div class="l">需求按期交付率（目标 ≥ 90%）</div><div class="v num">92%</div><div class="d G num">W47 91% · ↑1pt</div></div>
-      <div class="kpi"><div class="l">建厂 CIM 就绪度 · G厂 实际 / 计划</div><div class="v num">55% <small>/ 72%</small></div><div class="d R num">W47 46% / 60%</div></div>
-      <div class="kpi"><div class="l">编制到岗 / HC</div><div class="v num">18 <small>/ 30</small></div><div class="d G num">W47 16 · +2</div></div>
-    </div>
-  </div>
-  <p class="sample">本版所有数字与状态为示例数据，用于确认版式与KPI口径。</p>
+  <div class="meta"><span><b>CIM 系统周报</b></span><span>2026 第49周 · 11/30 – 12/06</span><span>对比基准：W47（11/16 – 11/22）</span><span>编制：CIM 部</span><span>呈送：CEO / 运营管理委员会</span></div>
+  <h1 class="h1">全年 15 项考核指标 <span class="G">7 绿</span> · <span class="Y">3 黄</span> · <span class="R">5 红</span>：稳定运营与版本质量落后；本周整体 <span class="rag Y">黄灯</span>，G厂建厂需 12/12 前决策</h1>
+  <p class="sample">本版所有数字与状态为示例数据。全年指标的编号与口径见“全年目标与指标体系”。</p>
 </header>
+<style>
+.h1{font-size:clamp(23px,2.7vw,31px);line-height:1.25;margin-top:16px;max-width:30em}
+.h1 .rag{font-size:inherit;gap:9px}.h1 .rag::before{width:.4em;height:.4em}
+.goals{padding-top:6px;padding-bottom:30px}
+.gh2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.gh2 h2{font-size:19px}
+.tp{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.tp .b{width:140px;height:6px;background:var(--rule);border-radius:3px;position:relative}
+.tp .b i{position:absolute;left:0;top:0;bottom:0;background:var(--mut);border-radius:3px}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px}
+.dom{margin-top:16px}
+.dom .dh{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut);padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.dom .dh b{color:var(--ink);font-size:14px}
+.dom .dh a{color:var(--blue);text-decoration:none;font-weight:600}
+.gr2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 64px;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.gr2 .n{font-size:14px;font-weight:600}
+.gr2 .n small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.gr2 .v{font-size:13px;font-variant-numeric:tabular-nums}
+.gr2 .v b{font-size:17px;font-weight:700;margin-right:4px}
+.gb{height:7px;background:var(--rule);border-radius:3px;position:relative;margin-top:5px}
+.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:currentColor;opacity:.85}
+.gb em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
+.gr2 .s{justify-self:end}
+.glg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut);margin-top:12px}
+@media(max-width:900px){.gcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="goals wrap" id="goals">
+  <div class="gh2"><h2>全年目标达成 · 2026 年初至今</h2><div class="tp">时间进度 <div class="b"><i style="width:92.9%"></i></div><b class="num" style="color:var(--ink)">93%</b>（339 / 365 天）</div></div>
+  <div class="gcols" id="gcols"></div>
+  <div class="glg"><span>数量类：条形 = 年初至今 / 全年目标，虚线 = 时间进度</span><span>比率类：条形 = 当前值，虚线 = 目标</span><span>周期类：显示与目标的差</span><span>状态点：浅色 = W47</span></div>
+</section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const TP=0.929;
+/* [编号, 指标, 年初至今, 全年目标, 单位, 方向 up/down, 类型 flow/rate/level/track, 状态, W47 状态] */
+const D=[
+ ['需求交付','#demand','2 需求与版本',[['K01','交付需求数',992,1100,'条','up','flow','Y','Y'],['K02','平均交付周期 · 紧急',3.4,3,'天','down','level','R','R'],['K03','平均交付周期 · 高优先级',10.7,10,'天','down','level','Y','Y'],['K04','平均交付周期 · 总体',17.5,20,'天','down','level','G','G']]],
+ ['版本质量','#demand','2 需求与版本',[['K05','发布版本数',396,420,'个','up','flow','G','G'],['K06','异常版本占比',4.3,3,'%','down','level','R','R']]],
+ ['AI coding','#ai','5 AI coding',[['K15','AI coding 使用率',81,80,'%','up','rate','G','Y'],['K16','AI coding 提效',18,20,'%','up','rate','Y','Y']]],
+ ['稳定运营','#stability','1 稳定运营',[['K07','L4 及以上事件',7,4,'起','down','flow','R','R'],['K08','L5 事件',18,15,'起','down','flow','R','R'],['K09','L6 事件',31,30,'起','down','flow','R','Y'],['K10','WGR 影响',1210,2000,'片','down','flow','G','G'],['K11','报废',150,300,'片','down','flow','G','G']]],
+ ['项目交付','#projects','3 项目',[['K13','关键里程碑按期达成率',92,90,'%','up','rate','G','G'],['K14','红灯项目数（期末）',0,0,'个','down','level','G','G'],['K12','在途项目数（期末）',6,null,'个','','track','','']]]];
+const fmt=v=>v>=1000?v.toLocaleString('en-US'):String(v);
+const row=([k,n,a,t,u,dir,ty,s,w])=>{
+ let v,bar='';
+ if(ty==='flow'){v=`<b>${fmt(a)}</b>/ ${dir==='down'?'≤ ':''}${fmt(t)} ${u}`;bar=`<div class="gb ${s}"><i style="width:${Math.min(100,a/t*100)}%"></i><em style="left:${TP*100}%"></em></div>`;}
+ else if(ty==='rate'){v=`<b>${a}%</b>目标 ${dir==='up'?'≥':'≤'} ${t}%`;bar=`<div class="gb ${s}"><i style="width:${a}%"></i><em style="left:${t}%"></em></div>`;}
+ else if(ty==='level'){const d=Math.round((a-t)*10)/10;v=`<b>${a}${u==='%'?'%':''}</b>${u==='%'?'':u+' · '}目标 ${dir==='down'?'≤':'≥'} ${t}${u==='%'?'%':' '+u}${d>0&&dir==='down'?` <span class="${s}" style="font-weight:600">超 ${d}${u==='%'?'pt':''}</span>`:''}`;}
+ else {v=`<b>${a}</b>${u} · 跟踪，不设目标`;}
+ const st=s?`<span class="mv"><span class="dot o ${w}"></span><span class="arr">→</span><span class="dot ${s}"></span></span>`:'<span class="mut sm">—</span>';
+ return `<div class="gr2"><div class="n">${esc(n)}<small>${k}</small></div><div class="v">${v}${bar}</div><div class="s">${st}</div></div>`;};
+const dom=([d,href,sec,list])=>{const c={G:0,Y:0,R:0};list.forEach(r=>{if(r[7])c[r[7]]++});
+ return `<div class="dom"><div class="dh"><span><b>${esc(d)}</b>　<span class="G">${c.G} 绿</span> · <span class="Y">${c.Y} 黄</span> · <span class="R">${c.R} 红</span></span><a href="${href}">本周进展见 ${esc(sec)} →</a></div>${list.map(row).join('')}</div>`;};
+document.getElementById('gcols').innerHTML=`<div>${D.slice(0,3).map(dom).join('')}</div><div>${D.slice(3).map(dom).join('')}</div>`;
+}
+</script>
 
 <nav class="nav"><div class="wrap">
-  <a href="#overview">总览与决策</a><a href="#stability">1 生产系统稳定性</a><a href="#demand">2 需求</a><a href="#projects">3 项目</a><a href="#newfab">4 建厂 F/G/H/J</a><a href="#org">5 组织与招聘</a><a href="#risks">6 风险</a>
+  <a href="#goals">全年目标</a><a href="#overview">本周总览与决策</a><a href="#stability">1 稳定运营</a><a href="#demand">2 需求与版本</a><a href="#projects">3 项目</a><a href="#newfab">4 建厂</a><a href="#ai">5 AI coding</a><a href="#org">6 组织与招聘</a><a href="#risks">7 风险</a>
 </div></nav>
 
 <style>
@@ -118,16 +159,18 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 <section class="sec wrap" id="overview">
   <div class="ov">
     <div>
-      <div class="sh"><h2>六个板块：1个转红，2个下滑，1个改善</h2></div>
+      <div class="sh"><h2>本周进展：8 个板块，1 个转红、2 个下滑、2 个改善</h2></div>
       <p class="lead mut sm">W47 → W49 状态与本周要点</p>
       <div class="scroll"><table class="sc">
         <thead><tr><th>板块</th><th>W47 → W49</th><th>本周要点</th></tr></thead>
         <tbody>
           <tr><td>生产系统稳定性</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot Y"></span></span></td><td>C厂 MES L4 事件，安全生产天数清零；本周 L5、L6 各1起</td></tr>
+          <tr><td>版本质量</td><td><span class="mv"><span class="dot o R"></span><span class="arr">→</span><span class="dot R"></span></span></td><td>本周发布 9 个，异常 1 个（E厂 EAP 驱动，引发 L5）</td></tr>
           <tr><td>需求交付</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td><td>按期率 92%，平均交付周期 18.5天（W47 21.0天）</td></tr>
           <tr><td>量产项目</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot G"></span></span></td><td>MES 4.0 完成A/B厂 Cut-over，C厂 1/15</td></tr>
           <tr><td>研发项目</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot Y"></span></span></td><td>研发数据平台 UAT 签核顺延7天至 12/18</td></tr>
           <tr><td>建厂项目</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot R"></span></span></td><td>G厂 TMI 顺延至 12/21，FOI 基线 3/15 → 预测 3/31</td></tr>
+          <tr><td>AI coding</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot G"></span></span></td><td>使用率 81%，达到全年目标 80%；提效 18%</td></tr>
           <tr><td>组织与招聘</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot Y"></span></span></td><td>到岗 18/30，关键岗空缺2个，Time-to-fill 52天</td></tr>
         </tbody>
       </table></div>
@@ -179,7 +222,7 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 @media(max-width:980px){.st{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec wrap" id="stability">
-  <div class="sh"><h2>1. 生产系统稳定性：C厂 12/02 发生1起 L4，安全生产天数清零；其余四厂均超 50 天</h2><span class="rag Y">黄</span></div>
+  <div class="sh"><h2>1. 稳定运营：C厂 12/02 发生1起 L4，安全生产天数清零；其余四厂均超 50 天</h2><span class="sx"><span class="kc">K07–K11</span><span class="rag Y">黄</span></span></div>
   <p class="lead">本周 L4 及以上1起（上周0起），L5 1起（上周1起），L6 1起（上周1起）。C厂 MES 因数据库锁表全厂过账中断45分钟，约120 lot 延迟、无晶圆报废。年度累计 L4 及以上7起、L5 18起、L6 31起。D厂连续 380 天安全生产，为五厂最长。</p>
   <div class="sub"><h3>各厂安全生产天数</h3><span class="mut sm">截至 12/05 · 发生 L4 及以上事件即清零 · 进度条目标 365 天</span></div>
   <div class="ctr" id="ctr"></div>
@@ -211,6 +254,8 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 .age{display:flex;height:10px;min-width:120px;border-radius:2px;overflow:hidden}
 .age i{display:block;height:100%}
 .age .a1{background:color-mix(in srgb,var(--blue) 30%,transparent)}.age .a2{background:color-mix(in srgb,var(--blue) 65%,transparent)}.age .a3{background:var(--r)}
+.o2v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:8px}
+@media(max-width:900px){.o2v{grid-template-columns:minmax(0,1fr)}}
 .kd td.fab{font-weight:700;white-space:nowrap}
 .kd tr:not(.fs) td{border-top:0}
 .kd tr:not(.fs) td.fab{border-bottom-color:transparent}
@@ -221,7 +266,7 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 @media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(odd){border-left:0;padding-left:0}}
 </style>
 <section class="sec wrap" id="demand">
-  <div class="sh"><h2>2. 需求：交付快于流入，积压与周期双降；研发按期率跌破目标</h2><span class="rag G">绿</span></div>
+  <div class="sh"><h2>2. 需求与版本：本周交付 23 条、发布 9 个版本；积压与周期双降，异常版本 1 个</h2><span class="sx"><span class="kc">K01–K06</span><span class="rag Y">黄</span></span></div>
   <p class="lead">双周流入41条、交付47条，积压由44降至38条，平均交付周期缩短2.5天。研发需求受数据平台接口延期拖累，按期率降至85%；账龄超60天的5条中3条为研发类。</p>
   <div class="strip">
     <div><div class="l">双周流入 / 交付</div><div class="v num">41 / 47</div><div class="d G">交付 &gt; 流入</div></div>
@@ -255,6 +300,31 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
       <tr class=""><td class="fab"></td><td><b>G厂 MES 主数据建模加速</b></td><td>建厂</td><td>P0</td><td>支撑 TMI 12/21，收回部分延误</td><td class="n num">12/20</td><td><span class="rag Y">进行中</span></td></tr>
     </tbody>
   </table></div>
+  <div class="o2v">
+    <div>
+      <div class="sub"><h3>本周交付 · 按优先级</h3><span class="mut sm">→ K01–K04</span></div>
+      <table>
+        <thead><tr><th>优先级</th><th class="n">本周交付</th><th class="n">本周平均周期</th><th class="n">年初至今平均</th><th class="n">全年目标</th></tr></thead>
+        <tbody>
+          <tr><td>紧急</td><td class="n num">2</td><td class="n num">2.5 天</td><td class="n num R">3.4 天</td><td class="n num">≤ 3 天</td></tr>
+          <tr><td>高优先级</td><td class="n num">6</td><td class="n num">9.0 天</td><td class="n num Y">10.7 天</td><td class="n num">≤ 10 天</td></tr>
+          <tr><td>其他</td><td class="n num">15</td><td class="n num">20.3 天</td><td class="n num">22.8 天</td><td class="n num">—</td></tr>
+          <tr class="tot"><td>总体</td><td class="n num">23</td><td class="n num">15.8 天</td><td class="n num G">17.5 天</td><td class="n num">≤ 20 天</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sub"><h3>版本发布</h3><span class="mut sm">→ K05–K06</span></div>
+      <table>
+        <thead><tr><th>范围</th><th class="n">发布版本</th><th class="n">异常版本</th><th class="n">异常占比</th><th class="n">全年目标</th></tr></thead>
+        <tbody>
+          <tr><td>本周</td><td class="n num">9</td><td class="n num">1</td><td class="n num R">11.1%</td><td class="n num">—</td></tr>
+          <tr class="tot"><td>年初至今</td><td class="n num">396</td><td class="n num">17</td><td class="n num R">4.3%</td><td class="n num">≤ 3%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">本周异常版本：E厂 EAP 驱动升级版本，发布后引发 L5 事件并回退。异常版本 = 发布后 7 天内回滚、紧急修复或引发 L4–L6 事件。</p>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -306,7 +376,7 @@ tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
 .pm{font-size:12.5px;color:var(--mut);margin-top:6px;padding:10px 14px;background:var(--plane);border-radius:6px}
 </style>
 <section class="sec wrap" id="projects">
-  <div class="sh"><h2>3. 项目：6个项目 0红 2黄 4绿；2个项目关键里程碑延后 6–10 天，均已走变更控制</h2><span class="rag Y">黄</span></div>
+  <div class="sh"><h2>3. 项目：6个项目 0红 2黄 4绿；2个项目关键里程碑延后 6–10 天，均已走变更控制</h2><span class="sx"><span class="kc">K12–K14</span><span class="rag Y">黄</span></span></div>
   <p class="lead">研发数据平台 UAT 签核由 12/11 延至 12/18，带动上线与收尾各延后10天；建厂标准模板 v2 发布由 12/31 延至 1/6。两项变更 CR-031、CR-028 已获 CCB 批准。MES 4.0 完成 B厂 Go-live 后回绿，其余项目按基线推进。</p>
   <div class="pm">示意数据：关键里程碑及基线日期将由各项目经理按项目管理计划提供。红黄绿规则：关键里程碑预测晚于基线 ≤ 10 天为黄，&gt; 10 天或影响生产上线为红。</div>
 
@@ -428,6 +498,46 @@ document.getElementById('mc').innerHTML=`<div class="mh"><span>项目</span><spa
 </section>
 
 <style>
+.aib{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.aib .k{font-weight:700}
+.aib .t{height:14px;background:var(--rule);border-radius:2px;position:relative}
+.aib .t i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:2px}
+.aib .t em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--ink)}
+.aib.tot{border-top:1.5px solid var(--ink);font-weight:700}
+.ai2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 44px}
+@media(max-width:900px){.ai2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec wrap" id="ai">
+  <div class="sh"><h2>5. AI coding：使用率 81%，达到全年目标；提效 18%，距目标差 2pt</h2><span class="sx"><span class="kc">K15–K16</span><span class="rag G">绿</span></span></div>
+  <p class="lead">本周新增使用 1 人，57 / 70 名开发人员活跃使用。基础架构与运维部使用率 67%，为最低；提效口径（吞吐、周期或工时）待确认，目前按人均交付吞吐估算。</p>
+  <div class="ai2">
+    <div>
+      <div class="sub"><h3>使用率 · 按二级部门</h3><span class="mut sm">虚线 = 全年目标 80%</span></div>
+      <div id="aibars"></div>
+    </div>
+    <div>
+      <div class="sub"><h3>本周进展与下周计划</h3></div>
+      <table class="stack">
+        <thead><tr><th>部门</th><th>本周进展</th><th>下周计划</th></tr></thead>
+        <tbody>
+          <tr><td><b>设备自动化部</b></td><td>EAP 驱动单元测试由 AI 生成，覆盖率 +12pt</td><td>推广至 RTD 规则代码</td></tr>
+          <tr><td><b>MES 开发部</b></td><td>代码评审引入 AI 预审，评审时长 −20%</td><td>沉淀 MES 提示词模板</td></tr>
+          <tr><td><b>基础架构与运维部</b></td><td>完成 4 人工具开通与培训</td><td>运维脚本场景试点</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<script>
+{
+const A=[['MES 开发部',14,16],['设备自动化部',11,14],['数据与智能部',12,12],['基础架构与运维部',8,12],['建厂交付部',12,16]];
+const T=0.8,u=A.reduce((s,r)=>s+r[1],0),n=A.reduce((s,r)=>s+r[2],0);
+const r=(k,a,b,t)=>`<div class="aib ${t?'tot':''}"><span class="k">${k}</span><div class="t"><i style="width:${a/b*100}%;${a/b<T?'background:var(--y)':''}"></i><em style="left:${T*100}%"></em></div><span class="num">${Math.round(a/b*100)}% · ${a}/${b}</span></div>`;
+document.getElementById('aibars').innerHTML=A.map(x=>r(x[0],x[1],x[2])).join('')+r('合计',u,n,1);
+}
+</script>
+
+<style>
 .hr{display:grid;grid-template-columns:132px minmax(0,1fr) 108px;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .hr .k{font-weight:700}
 .hb{position:relative;height:16px;display:flex}
@@ -465,7 +575,7 @@ document.getElementById('mc').innerHTML=`<div class="mh"><span>项目</span><spa
 @media(max-width:600px){.cs{grid-template-columns:repeat(2,minmax(0,1fr))}.cs>div:nth-child(3){border-left:0;padding-left:0}.fn{grid-template-columns:86px minmax(0,1fr) 92px}}
 </style>
 <section class="sec wrap" id="org">
-  <div class="sh"><h2>5. 组织与招聘：社招到岗 18/30，L9及以上到岗率仅 50%；2027届校招签约 12/15</h2><span class="rag Y">黄</span></div>
+  <div class="sh"><h2>6. 组织与招聘：社招到岗 18/30，L9及以上到岗率仅 50%；2027届校招签约 12/15</h2><span class="rag Y">黄</span></div>
   <p class="lead">双周新增到岗2人（设备自动化部、建厂交付部各1）。缺口集中在 L9 及以上：空缺3个，平均招聘周期 78 天，其中2个设备自动化资深岗空缺超60天。已到岗人员中半导体背景占 50%，L9 及以上为 75%。校招已发 Offer 22 个、签约12人，1/15 前完成剩余3人签约。</p>
   <p class="note" style="margin-top:-8px;margin-bottom:6px">二级部门名称与人员数据为示例。</p>
 
@@ -517,7 +627,7 @@ document.getElementById('mc').innerHTML=`<div class="mh"><span>项目</span><spa
 .lv{display:inline-flex;gap:2px}.lv i{width:7px;height:12px;border-radius:1px;background:var(--rule);display:block}.lv i.on{background:var(--ink)}
 </style>
 <section class="sec wrap" id="risks">
-  <div class="sh"><h2>6. 风险：开放5项（2红 3黄），双周新增2项、升级1项、关闭1项</h2></div>
+  <div class="sh"><h2>7. 风险：开放5项（2红 3黄），双周新增2项、升级1项、关闭1项</h2></div>
   <p class="lead">前两项分别对应决策事项1、2。本期关闭：D厂存储容量告警（扩容完成，使用率降至 62%）。</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>#</th><th>风险 / 问题</th><th>可能性</th><th>影响</th><th>等级</th><th>应对措施</th><th>Owner</th><th class="n">期限</th><th>双周变化</th></tr></thead>
