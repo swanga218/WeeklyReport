@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二级部门周报 W49</title>
+<style>
+/* 二级部门周报：与一级 CIM 周报同一视觉体系；需求、项目、建厂、招聘四块的字段与一级周报一一对应，便于汇总 */
+:root{color-scheme:light;--bg:#ffffff;--ink:#121417;--mut:#5d636c;--rule:#e2e4e8;--plane:#f4f5f7;--blue:#1f47c8;--g:#1d8a4c;--y:#b97f00;--r:#c8372d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1014;--ink:#e9ebee;--mut:#9aa1ab;--rule:#2a2e36;--plane:#161920;--blue:#7f9cff;--g:#46c07c;--y:#f0b73c;--r:#ff6e64}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1014;--ink:#e9ebee;--mut:#9aa1ab;--rule:#2a2e36;--plane:#161920;--blue:#7f9cff;--g:#46c07c;--y:#f0b73c;--r:#ff6e64}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
+h2{font-size:20px}h3{font-size:15px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-weight:600;color:var(--mut);text-align:left;padding:7px 9px;border-bottom:1.5px solid var(--ink);white-space:nowrap;font-size:12.5px}
+td{padding:9px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right}
+tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.rag{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;white-space:nowrap}
+.rag::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.G{color:var(--g)}.Y{color:var(--y)}.R{color:var(--r)}
+.mv{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:currentColor;display:inline-block}
+.dot.o{opacity:.32}
+.arr{color:var(--mut);font-size:12px}
+.sec{padding-block:30px;border-top:1px solid var(--rule)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.to{font-size:12px;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:1px 8px;white-space:nowrap}
+.lead{margin:6px 0 16px;max-width:80ch}
+.sub{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:20px 0 6px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.cat{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--plane);white-space:nowrap}
+.slip{color:var(--r);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none}}
+@media print{.sec{break-inside:avoid-page}body{font-size:12px}}
+</style>
+<script>new MutationObserver(function(){var cs=document.querySelectorAll('.stack td:not([data-l])');for(var k=0;k<cs.length;k++){var c=cs[k],i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;var h=c.closest('table').rows[0].cells[i];c.setAttribute('data-l',h?h.textContent:'')}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{padding-top:26px;padding-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--mut);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.meta b{color:var(--ink)}
+.hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;margin-top:18px;align-items:start}
+.hd h1{font-size:clamp(23px,2.8vw,31px);line-height:1.22}
+.hd h1 .rag{font-size:inherit;gap:10px}.hd h1 .rag::before{width:.42em;height:.42em}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.kpi{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.kpi:nth-child(odd){border-right:1px solid var(--rule)}.kpi:nth-child(even){padding-left:14px}
+.kpi .v{font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--mut)}
+.kpi .l{font-size:12.5px;color:var(--mut)}.kpi .d{font-size:12.5px;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:18px}
+.three h3{font-size:14px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.three ol{margin:0;padding:0;list-style:none;counter-reset:a}
+.three li{counter-increment:a;position:relative;padding:9px 0 9px 26px;border-bottom:1px solid var(--rule);font-size:14px}
+.three li::before{content:counter(a);position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;background:var(--plane);font-size:11.5px;font-weight:700;text-align:center;line-height:18px}
+.three .ask li::before{background:var(--ink);color:var(--bg)}
+.sample{margin-top:14px;font-size:12.5px;color:var(--mut)}
+@media(max-width:860px){.hd,.three{grid-template-columns:minmax(0,1fr)}.three>div+div{margin-top:16px}}
+</style>
+<header class="top wrap">
+  <div class="meta"><span><b>二级部门周报 · 设备自动化部</b></span><span>2026 第49周 · 11/30 – 12/06</span><span>对比基准：W47</span><span>上报：CIM 部（一级部门周报）</span><span>部门负责人：示例</span></div>
+  <div class="hd">
+    <div>
+      <h1>本周 <span class="rag Y">黄灯</span>：D厂 EAP Pilot 按计划；G厂 EAP 联机 41/85 台，落后计划 19 台</h1>
+      <p class="sample">本版所有数字与状态为示例数据。标有“→ 一级周报”的部分按相同字段汇总进 CIM 部周报。</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">P0 / P1 关键需求 · 黄灯</div><div class="v num">4 <small>条 · 1 黄</small></div><div class="d mut num">积压 12 → 10</div></div>
+      <div class="kpi"><div class="l">负责项目 · 红 / 黄 / 绿</div><div class="v num">0 / 1 / 1</div><div class="d mut num">W47 0 / 1 / 1</div></div>
+      <div class="kpi"><div class="l">G厂 EAP 联机（台）实际 / 计划</div><div class="v num">41 <small>/ 60</small></div><div class="d R num">W47 29 / 45</div></div>
+      <div class="kpi"><div class="l">到岗 / HC</div><div class="v num">5 <small>/ 9</small></div><div class="d G num">W47 4 · +1</div></div>
+    </div>
+  </div>
+  <div class="three">
+    <div><h3>本周完成</h3><ol>
+      <li>D厂 EAP Pilot 30 台中 22 台通过 GEM 联机验证</li>
+      <li>E厂 EAP 驱动 L5 事件：2 小时内回退版本恢复生产，RCA 12/11 完成</li>
+      <li>G厂新增联机 12 台（29 → 41），AMHS 搬送联调启动</li>
+    </ol></div>
+    <div><h3>下周计划</h3><ol>
+      <li>D厂 Pilot 剩余 8 台验证，12/12 完成</li>
+      <li>G厂联机推进至 55 台，配合并行方案</li>
+      <li>B厂 RTD 规则仿真门禁进入 UAT</li>
+    </ol></div>
+    <div class="ask"><h3>需上级支持</h3><ol>
+      <li>协调 G厂设备厂商提前开放 GEM 验证窗口（对应一级决策 1）</li>
+      <li>批准 RTD 架构师、AMHS 资深岗薪资带宽上调（对应一级决策 2）</li>
+    </ol></div>
+  </div>
+</header>
+
+<section class="sec wrap" id="demand">
+  <div class="sh"><h2>1. 需求：交付 11 条多于流入 9 条，E厂驱动回滚需求转黄</h2><span class="to">→ 一级周报 · 2 需求</span></div>
+  <p class="lead">E厂 EAP 驱动版本管控与回滚为本周 L5 事件的整改需求，需求评审尚未通过，承诺日期 12/25 有风险。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>类别</th><th>W47 → W49</th><th class="n">双周流入</th><th class="n">双周交付</th><th class="n">积压 W47 → W49</th><th class="n">账龄 ≤30 / 31–60 / &gt;60</th><th class="n">按期率 W47 → W49</th><th class="n">平均周期</th></tr></thead>
+    <tbody>
+      <tr><td><b>量产</b></td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td><td class="n num">6</td><td class="n num">8</td><td class="n num">8 → 6</td><td class="n num">4 / 1 / 1</td><td class="n num">89% → 93%</td><td class="n num">14 天</td></tr>
+      <tr><td><b>研发</b></td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td><td class="n num">1</td><td class="n num">1</td><td class="n num">1 → 1</td><td class="n num">1 / 0 / 0</td><td class="n num">100% → 100%</td><td class="n num">9 天</td></tr>
+      <tr><td><b>建厂</b></td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot G"></span></span></td><td class="n num">2</td><td class="n num">2</td><td class="n num">3 → 3</td><td class="n num">2 / 1 / 0</td><td class="n num">80% → 88%</td><td class="n num">21 天</td></tr>
+      <tr class="tot"><td>合计</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td><td class="n num">9</td><td class="n num">11</td><td class="n num">12 → 10</td><td class="n num">7 / 2 / 1</td><td class="n num">88% → 91%</td><td class="n num">15 天</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sub"><h3>关键需求（P0 / P1，按工厂）</h3></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>工厂</th><th>需求名称</th><th>类别</th><th>优先级</th><th>业务价值</th><th class="n">承诺交付</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td><b>B厂</b></td><td>RTD 规则发布仿真门禁</td><td>量产</td><td>P0</td><td>防止派工规则错误上线（源于本周 L6）</td><td class="n num">12/18</td><td><span class="rag G">开发中</span></td></tr>
+      <tr><td><b>D厂</b></td><td>EAP Pilot 配套 Recipe 校验</td><td>量产</td><td>P1</td><td>Pilot 设备 Recipe 与 RMS 自动比对</td><td class="n num">12/20</td><td><span class="rag G">测试中</span></td></tr>
+      <tr><td><b>E厂</b></td><td>EAP 驱动版本管控与回滚</td><td>量产</td><td>P1</td><td>驱动升级可灰度、可一键回滚（源于本周 L5）</td><td class="n num">12/25</td><td><span class="rag Y">需求评审</span></td></tr>
+      <tr><td><b>新厂 F/G/H/J</b></td><td>设备接入标准 v2</td><td>建厂</td><td>P1</td><td>G/H/J 厂 EAP 联机周期缩短</td><td class="n num">12/26</td><td><span class="rag G">开发中</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec wrap" id="projects">
+  <div class="sh"><h2>2. 项目：EAP 标准化按计划，建厂模板 v2 发布延后 6 天</h2><span class="to">→ 一级周报 · 3 项目</span></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>项目 · PM</th><th>W47 → W49</th><th>本周关键进展</th><th>下一里程碑</th><th class="n">基线</th><th class="n">预测</th><th class="n">偏差</th></tr></thead>
+    <tbody>
+      <tr><td><b>EAP 标准化（C/D/E厂）</b><div class="sm mut">PM：李娜</div></td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td><td>D厂 Pilot 30台中22台完成 GEM 联机验证；驱动框架性能压测通过</td><td>D厂 Pilot 上线</td><td class="n num">12/20</td><td class="n num">12/20</td><td class="n num">0</td></tr>
+      <tr><td><b>建厂标准模板 v2</b><div class="sm mut">PM：赵敏</div></td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot Y"></span></span></td><td>设备接入模块返工完成 60%；G厂验证计划与建厂办确认</td><td>模板发布</td><td class="n num">12/31</td><td class="n num slip">2027/01/06</td><td class="n num slip">+6 天</td></tr>
+    </tbody>
+  </table></div>
+  <div class="sub"><h3>关键里程碑</h3><span class="mut sm">基线 → 预测 / 实际</span></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>项目</th><th>里程碑</th><th class="n">基线</th><th class="n">预测 / 实际</th><th class="n">偏差</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>EAP 标准化</td><td>框架开发完成</td><td class="n num">11/15</td><td class="n num">11/20</td><td class="n num">+5 天</td><td><span class="rag G">已完成</span></td></tr>
+      <tr><td>EAP 标准化</td><td>D厂 Pilot 上线</td><td class="n num">12/20</td><td class="n num">12/20</td><td class="n num">0</td><td><span class="rag G">按计划</span></td></tr>
+      <tr><td>EAP 标准化</td><td>C/E厂推广完成</td><td class="n num">2027/03/31</td><td class="n num">2027/03/31</td><td class="n num">0</td><td><span class="rag G">按计划</span></td></tr>
+      <tr><td>建厂标准模板 v2</td><td>模板发布</td><td class="n num">12/31</td><td class="n num">2027/01/06</td><td class="n num slip">+6 天</td><td><span class="rag Y">有风险</span></td></tr>
+      <tr><td>建厂标准模板 v2</td><td>G厂应用验证</td><td class="n num">2027/02/28</td><td class="n num">2027/03/10</td><td class="n num slip">+10 天</td><td><span class="rag Y">有风险</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="sub"><h3>关键变更</h3></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>编号</th><th>项目</th><th>变更内容</th><th class="n">进度影响</th><th class="n">成本影响</th><th>CCB 状态</th></tr></thead>
+    <tbody><tr><td class="num">CR-028</td><td>建厂标准模板 v2</td><td>按G厂经验返工设备接入模块</td><td class="n num">+6 天</td><td class="n num">+15 万（应急储备）</td><td><span class="rag G">已批准 11/24</span></td></tr></tbody>
+  </table></div>
+</section>
+
+<style>
+.fab td{vertical-align:middle}
+.bar{display:flex;align-items:center;gap:8px;min-width:150px}
+.bar .b{flex:1;height:7px;background:var(--rule);border-radius:3px;position:relative}
+.bar .b i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:3px}
+.bar .b em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px solid var(--ink)}
+</style>
+<section class="sec wrap" id="newfab">
+  <div class="sh"><h2>3. 建厂：G厂 EAP 联机落后计划 19 台，F厂联机 95%</h2><span class="to">→ 一级周报 · 4 建厂</span></div>
+  <p class="lead">本部门负责各新厂的设备联机（EAP）与自动搬送（AMHS / RTD）。G厂受数据中心延期影响，设备联机晚开始 2 周；若一级批准并行方案，预计 12/21 TMI 前追至 60 台。</p>
+  <div class="scroll"><table class="fab stack">
+    <thead><tr><th>工厂 · 阶段</th><th>EAP 联机（台）实际 / 计划 · 竖线 = 计划</th><th class="n">AMHS 自动搬送</th><th>本周进展</th><th>下周计划</th><th>W47 → W49</th></tr></thead>
+    <tbody>
+      <tr><td><b>F厂</b><div class="sm mut">P4 整合测试</div></td><td><div class="bar"><div class="b"><i style="width:95.3%"></i><em style="left:94.1%"></em></div><span class="num sm">162 / 160 · 共 170</span></div></td><td class="n num">88%</td><td>新增联机 6 台；SIT 设备类用例通过 81%</td><td>剩余 8 台联机；AMHS 压力测试</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>G厂</b><div class="sm mut">P2 系统建置</div></td><td><div class="bar"><div class="b"><i style="width:48.2%;background:var(--r)"></i><em style="left:70.6%"></em></div><span class="num sm R">41 / 60 · 共 85</span></div></td><td class="n num R">20%</td><td>新增联机 12 台；AMHS 联调启动</td><td>联机至 55 台；厂商 GEM 验证提前</td><td><span class="mv"><span class="dot o Y"></span><span class="arr">→</span><span class="dot R"></span></span></td></tr>
+      <tr><td><b>H厂</b><div class="sm mut">P1 基础设施</div></td><td><span class="mut sm">未开始 · TMI 2027/02/15</span></td><td class="n num mut">—</td><td>设备清单与通讯协议调研完成 80%</td><td>完成调研，输出联机计划</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+      <tr><td><b>J厂</b><div class="sm mut">P0 规划与蓝图</div></td><td><span class="mut sm">未开始 · TMI 2027/04/15</span></td><td class="n num mut">—</td><td>EAP / AMHS 蓝图章节初稿提交</td><td>蓝图评审意见关闭</td><td><span class="mv"><span class="dot o G"></span><span class="arr">→</span><span class="dot G"></span></span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<style>
+.o2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px}
+@media(max-width:860px){.o2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec wrap" id="hiring">
+  <div class="sh"><h2>4. 招聘：到岗 5/9，2 个 L9 及以上岗位空缺超 60 天</h2><span class="to">→ 一级周报 · 5 组织与招聘</span></div>
+  <div class="o2">
+    <div>
+      <div class="sub" style="margin-top:6px"><h3>招聘 KPI · 按职级</h3><span class="mut sm">括号内为 W47</span></div>
+      <table>
+        <thead><tr><th>指标</th><th class="n">L9 及以上</th><th class="n">L9 以下</th><th class="n">合计</th></tr></thead>
+        <tbody>
+          <tr><td>HC</td><td class="n num">3</td><td class="n num">6</td><td class="n num"><b>9</b></td></tr>
+          <tr><td>已到岗</td><td class="n num">1 <span class="mut">(1)</span></td><td class="n num">4 <span class="mut">(3)</span></td><td class="n num"><b>5</b> <span class="mut">(4)</span></td></tr>
+          <tr><td>Offer 待入职 / 面试中</td><td class="n num">0 / 2</td><td class="n num">1 / 2</td><td class="n num"><b>1 / 4</b></td></tr>
+          <tr><td>空缺</td><td class="n num R">2</td><td class="n num">1</td><td class="n num"><b>3</b></td></tr>
+          <tr><td>平均招聘周期</td><td class="n num R">92 天</td><td class="n num">41 天</td><td class="n num"><b>63 天</b></td></tr>
+        </tbody>
+      </table>
+      <div class="sub"><h3>已到岗人员背景</h3><span class="mut sm">5 人 · 可重叠</span></div>
+      <table>
+        <thead><tr><th>背景</th><th class="n">L9 及以上（1人）</th><th class="n">L9 以下（4人）</th><th class="n">合计</th></tr></thead>
+        <tbody>
+          <tr><td>半导体经验</td><td class="n num">1</td><td class="n num">2</td><td class="n num"><b>3 · 60%</b></td></tr>
+          <tr><td>互联网经验</td><td class="n num">0</td><td class="n num">1</td><td class="n num"><b>1 · 20%</b></td></tr>
+          <tr><td>985 高校</td><td class="n num">0</td><td class="n num">3</td><td class="n num"><b>3 · 60%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sub" style="margin-top:6px"><h3>关键岗位进展</h3></div>
+      <table class="stack">
+        <thead><tr><th>岗位</th><th>职级</th><th class="n">空缺天数</th><th>进展</th></tr></thead>
+        <tbody>
+          <tr><td><b>RTD 架构师</b></td><td>L10</td><td class="n num R">76</td><td>终面 2 人，12/10 前定人</td></tr>
+          <tr><td><b>AMHS 资深工程师</b></td><td>L9</td><td class="n num R">68</td><td>猎头推荐 3 人，待初面</td></tr>
+          <tr><td><b>EAP 工程师</b></td><td>L8</td><td class="n num">41</td><td>Offer 已接受，12/14 入职</td></tr>
+        </tbody>
+      </table>
+      <div class="sub"><h3>2027届校招（本部门名额）</h3></div>
+      <table>
+        <thead><tr><th>分配名额</th><th class="n">Offer 发放</th><th class="n">已签约</th><th class="n">签约完成率</th></tr></thead>
+        <tbody><tr><td class="num">4</td><td class="n num">6</td><td class="n num">3</td><td class="n num">75%</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="risks">
+  <div class="sh"><h2>5. 风险与求助：2 项需一级部门协调</h2><span class="to">→ 一级周报 · 6 风险 / 提请决策</span></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>风险 / 问题</th><th>影响</th><th>等级</th><th>应对措施</th><th>需上升</th><th class="n">期限</th></tr></thead>
+    <tbody>
+      <tr><td><b>G厂设备联机落后计划 19 台</b></td><td>TMI 12/21 前联机不足，压缩 SIT 窗口</td><td><span class="rag R">红</span></td><td>与 MES 主数据建模并行；协调厂商提前 GEM 验证</td><td><b class="R">是</b>：建厂办 / G厂厂长</td><td class="n num">12/12</td></tr>
+      <tr><td><b>RTD / AMHS 资深岗空缺</b></td><td>G/H厂 AMHS 联调缺少负责人</td><td><span class="rag R">红</span></td><td>外部顾问过渡；申请薪资带宽上调</td><td><b class="R">是</b>：HR</td><td class="n num">12/18</td></tr>
+      <tr><td><b>EAP 驱动升级缺少灰度机制</b></td><td>同类 L5 事件可能复发</td><td><span class="rag Y">黄</span></td><td>驱动版本管控与回滚需求列为 P1</td><td>否</td><td class="n num">12/25</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec wrap" id="map">
+  <div class="sh"><h2>与一级部门周报的对应关系</h2></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>本周报</th><th>一级周报</th><th>汇总方式</th></tr></thead>
+    <tbody>
+      <tr><td>1 需求 · 汇总</td><td>2 需求 · 按类别汇总</td><td>各二级部门同类别数字相加；按期率、平均周期按需求条数加权</td></tr>
+      <tr><td>1 需求 · 关键需求</td><td>2 需求 · 关键需求（按工厂）</td><td>整行复制，一级挑选 P0 与黄 / 红项</td></tr>
+      <tr><td>2 项目</td><td>3 项目 · 里程碑图、本周关键进展、关键变更</td><td>整行复制，字段相同</td></tr>
+      <tr><td>3 建厂</td><td>4 建厂 · 阶段门、CIM 就绪度</td><td>本部门分项（EAP 联机、AMHS）填入一级就绪度对应列</td></tr>
+      <tr><td>4 招聘</td><td>5 组织与招聘 · 按二级部门、按职级、人员背景、校招</td><td>本部门合计成为一级“按二级部门”中的一行；职级、背景、校招按部门相加</td></tr>
+      <tr><td>5 风险与求助</td><td>6 风险、提请决策</td><td>“需上升 = 是”的进入一级风险登记，由一级判断是否列入提请决策</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">本周完成、下周计划为二级部门内部管理内容，一级周报不直接引用。</p>
+</section>
+</body>
+</html>
